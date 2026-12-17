@@ -1,0 +1,56 @@
+{
+  "name": "sentby",
+  "version": "0.1.0",
+  "description": "Saves the click id of a sentby share link and reports paid orders, for a store with its own server",
+  "license": "MIT",
+  "author": "sentby (https://sentby.us)",
+  "homepage": "https://sentby.us",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QualityProductsEng/sentby-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QualityProductsEng/sentby-js/issues"
+  },
+  "keywords": [
+    "sentby",
+    "referral",
+    "affiliate",
+    "tracking",
+    "stripe"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    "import": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "require": {
+      "types": "./dist/index.d.cts",
+      "default": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "prettier": "^3.6.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

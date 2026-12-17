@@ -1,0 +1,33 @@
+name: Publish to npm
+
+# run by hand after the version in package.json went up
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm takes this run's identity in place of a stored token, once the package names this workflow
+      # as its trusted publisher. the first publish has no package yet and uses the NPM_TOKEN secret
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Stop when this version is on npm already
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "sentby@$version" version >/dev/null 2>&1; then
+            echo "sentby@$version is published. raise the version first."
+            exit 1
+          fi
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
