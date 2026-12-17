@@ -1,6 +1,6 @@
 {
   "name": "sentby",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Saves the click id of a sentby share link and reports paid orders, for a store with its own server",
   "license": "MIT",
   "author": "sentby (https://sentby.us)",

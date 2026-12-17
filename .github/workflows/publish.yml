@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      # npm takes this run's identity in place of a stored token, once the package names this workflow
-      # as its trusted publisher. the first publish has no package yet and uses the NPM_TOKEN secret
+      # npm takes this run's identity in place of a stored token: the package names this workflow as its
+      # trusted publisher. npm also adds provenance, which proves which commit built each version
       id-token: write
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      # trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@^11.5.1
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -29,5 +31,3 @@ jobs:
             exit 1
           fi
       - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
